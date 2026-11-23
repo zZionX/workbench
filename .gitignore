@@ -1,0 +1,15 @@
+# Git defaults; ignored files still need durable storage/backup.
+.DS_Store
+__pycache__/
+.pytest_cache/
+
+# Local credentials; this does not replace manual secret review.
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Keep run manifests, commands, configs and small metrics versionable.
+# Store raw logs and large artifacts separately and record durable pointers.
+projects/**/runs/**/*.log
+projects/**/runs/**/artifacts/

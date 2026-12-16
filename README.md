@@ -33,6 +33,13 @@ git clone https://github.com/zZionX/worktemplate.git workbench
 创建独立的私有工作仓库，再克隆为 `workbench`；也可以更换克隆实例的远端。
 公开仓库中的模板、经验和提交历史都应经过敏感信息检查。
 
+## 已发布知识
+
+- [经验索引](knowledge/INDEX.md)：按问题查找操作手册与经验卡片，适合新环境里的 Agent 按需读取。
+- [公开总结索引](projects/INDEX.md)：框架架构、同口径压测与调优、机制排查与优化验证。
+
+公开文档保留方法与适用条件；近似性能结论只是帮助建立量级感，不能当成新环境的容量承诺。实际任务日志、交接、运行配置与原始证据不在这个模板里。
+
 ## 什么放在哪里
 
 ```text
@@ -44,6 +51,7 @@ workbench/
   projects/<project>/  某个模型、服务或研究主题的工作记录
   knowledge/INDEX.md    跨项目经验索引
   knowledge/           已验证方法、排查经验和操作流程
+  reports/             面向复用的综合总结
   templates/README.md  可选的简短记录示例
 ```
 
@@ -60,7 +68,7 @@ workbench/
 | `HANDOFF.md` | 长任务或换会话时的接手信息；也可用状态文件中的交接节 |
 | `reports/` | 可选：跨多个任务的阶段总结 |
 
-例如：`projects/qwen-serving/tasks/20261123-prefill/runs/20261123T103000Z-baseline/`。
+例如：`projects/example-serving/tasks/example-prefill/runs/demo-baseline/`。
 名称只需清楚、稳定且不冲突，不强制特定日期格式。
 代码仓库通常留在原位置，记录其路径和版本；不要求搬进这里。
 跨项目经验先以 `knowledge/<topic>.md` 保存，数量增加后再按主题分目录。

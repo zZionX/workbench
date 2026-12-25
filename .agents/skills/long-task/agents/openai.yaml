@@ -1,0 +1,4 @@
+interface:
+  display_name: "长程任务监督"
+  short_description: "在当前回合等待关键事件，核对真实进展、失败恢复和阶段验收"
+  default_prompt: "请使用 $long-task 执行已授权的长程任务，核验阶段结果，处理阻塞并完成交付。"

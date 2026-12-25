@@ -7,7 +7,7 @@
 
 | 经验 | 标签 / 问题特征 | 适用条件 | 条目链接 |
 | --- | --- | --- | --- |
-| 长程任务 | 低频监督、断点续跑 | 执行已获授权且能核对后台状态 | [监督手册](long-running-task-supervision.md) |
+| 长程任务 | 事件等待、停滞检测、阶段验收、断点续跑 | 已授权的多阶段执行，能核对进展和产物 | [监督策略](long-running-task-supervision.md) · [技能与演练](../.agents/skills/long-task/SKILL.md) |
 | Ray 作业生命周期 | 归属、超时、传输、物理释放 | 控制面和单机实验，不是模型性能 | [生命周期](ray-job-lifecycle-and-artifact-verification.md) |
 | vLLM 离线准备 | wheel、ABI、IPC、tokenizer | 目标解释器、驱动、GPU 冒烟须重验 | [vLLM 准备](vllm-offline-h100-preparation.md) |
 | TRT-LLM 离线准备 | SM90、依赖、TP1、模板顺序 | 单卡特定后端，不外推到多卡 | [TRT-LLM 准备](trtllm-offline-h100-preparation.md) |

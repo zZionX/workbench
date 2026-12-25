@@ -21,17 +21,44 @@ Agent 应主动找到入口，而不是要求用户填写模板。若当前目�
 
 ## 获取与复用
 
-模板仓库：[zZionX/worktemplate](https://github.com/zZionX/worktemplate)。
+经验仓库：[zZionX/workbench](https://github.com/zZionX/workbench)。
 在新的工作区中可克隆并命名为 `workbench`，沿用上面的启动指令：
 
 ```bash
-git clone https://github.com/zZionX/worktemplate.git workbench
+git clone https://github.com/zZionX/workbench.git workbench
 ```
 
 克隆后 `origin` 仍指向模板仓库。通用规则改进可以提交回模板库，但实际项目日志、
 内部材料和敏感报告不要默认推送到这里。需要版本化实际工作记录时，建议从模板
 创建独立的私有工作仓库，再克隆为 `workbench`；也可以更换克隆实例的远端。
 公开仓库中的模板、经验和提交历史都应经过敏感信息检查。
+
+## 在新开发机执行长程任务
+
+**普通开发和短任务照常让 Codex 直接做。** 即使点名下面的技能，开发、调试、短测和判断密集的步骤也无需额外流程。简单命令直接等待，只有需要独立检测故障、自动推进或恢复时才引入监督器。
+
+已有克隆先核对远端与本地改动，用 `git -C workbench pull --ff-only` 更新。选择以下任一入口。
+
+- **从 workbench 启动**：在已信任的仓库根目录运行 `codex`，显式调用 `$long-task`。处理其他仓库时确认它在授权工作区内，并遵守其自身约定。
+- **从业务仓库启动**：拉取相邻目录不会自动加载这里的规则或技能。给 Codex 可读的实际路径，直接使用下面这句话即可，无需全局安装。
+
+```text
+请按 /path/to/workbench/AGENTS.md 和 README.md 的约定，读取
+/path/to/workbench/.agents/skills/long-task/SKILL.md，执行并监督 <任务>。
+验收标准为 <结果>，资源和重试预算为 <限制>。开发调试直接做，稳定长跑按需等待关键事件，
+异常先核实原任务再修复续跑，直到交付或确实需要我介入。
+```
+
+常在其他仓库使用时，可选在每台开发机上从 workbench 根目录执行一次以下命令。链接跟随该克隆的更新，已有同名技能会保留。重开 Codex 后检查技能列表。链接只提供技能，workbench 总则仍需显式指定。
+
+```bash
+target="$HOME/.agents/skills/long-task"
+if [ -f "$PWD/.agents/skills/long-task/SKILL.md" ] && [ ! -e "$target" ] && [ ! -L "$target" ]; then
+  mkdir -p "$HOME/.agents/skills" && ln -s "$PWD/.agents/skills/long-task" "$target"
+fi
+```
+
+需要独立监督时，参见[监督策略与边界](knowledge/long-running-task-supervision.md)。首次使用配套工具时按[操作手册](.agents/skills/long-task/references/operations.md)用本机小样例验证成功、失败和续跑。工具只依赖 Python 3.9+ 标准库及本地 POSIX 文件锁，分离终端示例另用 tmux。在仓库根目录运行 `python3 -m unittest discover -s tests -v` 可回归测试，不会启动真实集群任务。
 
 ## 已发布知识
 
@@ -46,6 +73,8 @@ git clone https://github.com/zZionX/worktemplate.git workbench
 workbench/
   README.md             使用入口与存放约定
   AGENTS.md             Agent 的工作原则
+  .agents/skills/long-task/  长程任务技能、监督脚本与演练计划
+  tests/                本地回归测试
   CHANGELOG.md          影响使用方式的重要约定变更
   projects/INDEX.md     项目导航
   projects/<project>/  某个模型、服务或研究主题的工作记录

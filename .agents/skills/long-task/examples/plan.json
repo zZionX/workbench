@@ -1,0 +1,18 @@
+{
+  "stages": [
+    {
+      "name": "squares",
+      "argv": ["python3", "demo.py", "run"],
+      "verify": ["python3", "demo.py", "verify"],
+      "timeout_s": 30,
+      "stall_s": 10,
+      "max_repairs": 1
+    },
+    {
+      "name": "sum",
+      "argv": ["python3", "demo.py", "run"],
+      "verify": ["python3", "demo.py", "verify"],
+      "timeout_s": 10
+    }
+  ]
+}

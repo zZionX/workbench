@@ -44,6 +44,21 @@ external_job: null # platform / job ID / query and cancel method, if applicable
 external_artifacts: [] # durable URI / checksum / retention, if applicable
 ```
 
+## 长程监督（按需写入已有状态）
+
+```markdown
+权威状态路径 / 监督器位置 / 负责人：
+当前阶段与上次通过的验收证据：
+真实进展信号、停滞阈值与硬期限：
+下一处需要决策的条件 / 自动推进边界：
+活跃作业归属、查询、取消与资源租约：
+允许重试的原因、剩余次数与成本预算：
+最近一次事件 ID、处理者、处置与验证证据：
+等待能力实测、失效兜底、最晚回查时间与触发方：
+```
+
+有机器状态文件时链接它，只补充其中没有的决策和交接信息。见[监督手册](../knowledge/long-running-task-supervision.md)。
+
 ## 结果报告
 
 ```markdown
